@@ -53,4 +53,52 @@ export const projects = [
     image: "/images/deluge.jpg",
     tags: ["Industrial Safety", "Deluge Systems", "Protection"],
   },
+
+  // INDUSTRIAL PIPING SOLUTIONS
+
+  {
+    number: "07",
+    category: "INDUSTRIAL PIPING SOLUTIONS",
+    title: "Chilled Water Piping Systems",
+    description:
+      "Maha Fire & Safety Solution delivers professionally designed and integrated chilled water piping systems for various industrial applications, including manufacturing and HVAC. Our solutions ensure efficient temperature control, optimized energy consumption, and improved operational productivity. We provide complete design, installation, and maintenance services tailored to your facility's requirements.",
+    image: "/images/chilled-water.jpg",
+    tags: ["Chilled Water", "HVAC Systems", "Energy Efficiency"],
+  },
+  {
+    number: "08",
+    category: "INDUSTRIAL PIPING SOLUTIONS",
+    title: "Compressed Air Piping Systems",
+    description:
+      "Maha Fire & Safety Solution specializes in designing, installing, and maintaining high-performance compressed air piping systems. Our solutions ensure reliable air distribution, reduced energy losses, and improved operational efficiency across manufacturing, processing, and industrial facilities. Every system is tailored to meet specific operational requirements with a focus on safety, precision, and cost-effectiveness.",
+    image: "/images/compressed-air.jpg",
+    tags: ["Compressed Air", "Industrial Piping", "Efficiency"],
+  },
+  {
+    number: "09",
+    category: "INDUSTRIAL PIPING SOLUTIONS",
+    title: "Hot Water Re-circulation Piping Systems",
+    description:
+      "Maha Fire & Safety Solution provides specialized design, installation, and maintenance services for hot water re-circulation piping systems. Our solutions optimize hot water distribution, improve heat transfer efficiency, reduce energy consumption, and maintain a consistent hot water supply for industrial applications.",
+    image: "/images/hot-water.png",
+    tags: ["Hot Water", "Heat Transfer", "Energy Optimization"],
+  },
+  {
+    number: "10",
+    category: "INDUSTRIAL PIPING SOLUTIONS",
+    title: "Steam Piping Systems",
+    description:
+      "Maha Fire & Safety Solution offers comprehensive steam piping system solutions for industrial facilities. We ensure safe and efficient steam transportation while minimizing heat loss and maintaining reliable supply. Our services include professional system design, installation, and maintenance to meet industrial safety standards and improve process efficiency.",
+    image: "/images/steam-piping.jpg",
+    tags: ["Steam Piping", "Industrial Safety", "Thermal Efficiency"],
+  },
+  {
+    number: "11",
+    category: "INDUSTRIAL PIPING SOLUTIONS",
+    title: "Process Liquids & Gases Piping Systems",
+    description:
+      "Maha Fire & Safety Solution provides end-to-end design, installation, and maintenance of process liquids and gases piping systems. Our solutions support industrial transportation of flammable gases, natural gas, compressed air, nitrogen, ammonia, oil, and other process fluids. With a strong focus on safety, precision, and regulatory compliance, we deliver customized piping systems that ensure reliable and efficient industrial operations.",
+    image: "/images/process-piping.jpg",
+    tags: ["Process Piping", "Industrial Gases", "Fluid Handling"],
+  },
 ];
