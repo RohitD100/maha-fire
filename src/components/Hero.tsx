@@ -120,7 +120,7 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      <Link href="#projects" className="scroll-indicator">
+      <Link href="/projects" className="scroll-indicator">
         <ArrowDown size={17} />
         SCROLL TO EXPLORE
       </Link>
