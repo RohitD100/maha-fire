@@ -26,7 +26,7 @@ export default function Hero() {
           className="hero-badge"
         >
           <span className="status-dot" />
-          Everything About Fire & Safety
+          WELCOME TO MAHA FIRE & SAFETY SOLUTIONS
         </motion.div>
 
         <motion.h1
@@ -34,12 +34,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15 }}
         >
-          Engineering
+          Protecting          <br />
+          <span className="gradient-text">Lives & Assets.</span>
           <br />
-          <span className="gradient-text">Safety.</span>
-          Protecting
-          <br />
-          What Matters.
+          with Expertise
         </motion.h1>
 
         <motion.p

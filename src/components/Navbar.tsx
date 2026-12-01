@@ -22,12 +22,17 @@ export default function Navbar() {
         <Link href="/" className="logo">
           <Image
             src="/images/logo.png"
-            alt="Maha Fire & Safety Solutions"
-            width={150}
+            alt="Maha Fire & Safety Solutions Logo"
+            width={65}
             height={60}
             priority
             className="logo-image"
           />
+
+          <span className="logo-text">
+            Maha Fire <span>& Safety</span>
+            <small>SOLUTIONS</small>
+          </span>
         </Link>
 
         <nav className="desktop-nav">
