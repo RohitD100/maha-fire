@@ -7,10 +7,10 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const links = [
   { name: "Home", href: "/" },
-  { name: "Projects", href: "#projects" },
+  { name: "Projects", href: "/projects" },
   { name: "Services", href: "/services" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -68,7 +68,7 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link href="#contact" onClick={() => setOpen(false)}>
+          <Link href="/contact" onClick={() => setOpen(false)}>
             Get Started →
           </Link>
         </nav>
