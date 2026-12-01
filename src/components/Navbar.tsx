@@ -23,8 +23,8 @@ export default function Navbar() {
           <Image
             src="/images/logo.png"
             alt="Maha Fire & Safety Solutions"
-            width={190}
-            height={65}
+            width={150}
+            height={60}
             priority
             className="logo-image"
           />
