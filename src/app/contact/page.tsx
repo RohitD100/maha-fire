@@ -1,7 +1,5 @@
 
-import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Contact Us | Maha Fire & Safety Solutions",
@@ -12,9 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
       <Contact />
-      <Footer />
     </>
   );
 }

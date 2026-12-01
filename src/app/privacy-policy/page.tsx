@@ -1,6 +1,4 @@
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import {
   ShieldCheck,
   Lock,
@@ -134,8 +132,6 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Navbar />
-
       <main className="privacy-page">
         {/* HERO */}
         <section className="privacy-hero">
@@ -338,8 +334,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </>
   );
 }

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import About from "@/components/About";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "About Us | Maha Fire & Safety Solutions",
@@ -12,9 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Navbar />
       <About />
-      <Footer />
     </>
   );
 }
