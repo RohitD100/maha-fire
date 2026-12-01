@@ -8,7 +8,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const links = [
   { name: "Home", href: "/" },
   { name: "Projects", href: "#projects" },
-  { name: "Services", href: "#services" },
+  { name: "Services", href: "/services" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
