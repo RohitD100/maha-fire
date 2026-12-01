@@ -1,18 +1,9 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
-import {
-  ArrowUpRight,
-  Phone,
-  Mail,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 
-import {
-  SiFacebook,
-  SiInstagram,
-} from "@icons-pack/react-simple-icons";
+import { SiFacebook, SiInstagram } from "@icons-pack/react-simple-icons";
 
 const quickLinks = [
   ["Home", "/"],
@@ -35,7 +26,6 @@ export default function Footer() {
     <footer className="footer" id="about">
       <div className="footer-container">
         <div className="footer-top">
-
           {/* Company Information */}
           <div className="footer-brand">
             <Image
@@ -46,10 +36,9 @@ export default function Footer() {
             />
 
             <p>
-              Everything About Fire & Safety.
-              Delivering reliable fire protection
-              and industrial safety solutions to
-              protect what matters most.
+              Everything About Fire & Safety. Delivering reliable fire
+              protection and industrial safety solutions to protect what matters
+              most.
             </p>
 
             {/* Social Media */}
@@ -71,15 +60,6 @@ export default function Footer() {
               >
                 <SiInstagram size={18} />
               </a>
-
-              {/* <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <SiLinkedin size={18} />
-              </a> */}
             </div>
           </div>
 
@@ -112,8 +92,8 @@ export default function Footer() {
 
             <p>
               <MapPin />
-              Plot No. C-112, Near More Chowk,
-              MIDC, Waluj, Aurangabad, Maharashtra
+              Plot No. C-112, Near More Chowk, MIDC, Waluj, Aurangabad,
+              Maharashtra
             </p>
 
             <a href="tel:02402991650">
@@ -136,26 +116,17 @@ export default function Footer() {
               Email Us
             </a>
 
-            <small>
-              Monday – Friday | 9:00 AM – 6:00 PM
-            </small>
+            <small>Monday – Friday | 9:00 AM – 6:00 PM</small>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Maha Fire & Safety Solutions.
-            All Rights Reserved.
-          </p>
+          <p>© 2026 Maha Fire & Safety Solutions. All Rights Reserved.</p>
 
-          <Link href="/privacy-policy">
-            Privacy Policy
-          </Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
 
-          <span>
-            Designed with care by Itechguru
-          </span>
+          <span>Designed with care by Itechguru</span>
         </div>
       </div>
     </footer>
