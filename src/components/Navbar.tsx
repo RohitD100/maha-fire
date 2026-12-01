@@ -43,7 +43,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link href="#contact" className="nav-cta">
+        <Link href="/contact" className="nav-cta">
           Get Started <ArrowUpRight size={17} />
         </Link>
 
