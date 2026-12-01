@@ -80,7 +80,7 @@ export default function Footer() {
             <h4>Services & Projects</h4>
 
             {services.map((service) => (
-              <Link href="/#projects" key={service}>
+              <Link href="/projects" key={service}>
                 {service}
               </Link>
             ))}

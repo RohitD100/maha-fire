@@ -42,7 +42,7 @@ export default function Projects() {
         <Reveal>
           <div className="projects-bottom">
             <span>Have a project in mind?</span>
-            <a href="#contact">
+            <a href="/contact">
               Let&#39;s discuss your requirements →
             </a>
           </div>

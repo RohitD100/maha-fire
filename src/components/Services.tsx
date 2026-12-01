@@ -291,7 +291,7 @@ function ServiceVisual({
 
 function ReadMoreButton() {
   return (
-    <Link href="#contact" className="service-read-more">
+    <Link href="/contact" className="service-read-more">
       Discuss Your Requirements
       <ArrowUpRight size={16} />
     </Link>
@@ -335,7 +335,7 @@ export default function Services() {
                 <ArrowUpRight size={17} />
               </Link>
 
-              <Link href="#contact" className="services-secondary-btn">
+              <Link href="/contact" className="services-secondary-btn">
                 Talk to Our Experts
                 <ArrowRight size={16} />
               </Link>

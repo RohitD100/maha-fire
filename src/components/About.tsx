@@ -147,7 +147,7 @@ export default function About() {
                 <ArrowUpRight size={18} />
               </Link>
 
-              <Link href="/#projects" className="about-secondary-btn">
+              <Link href="/projects" className="about-secondary-btn">
                 Explore Our Projects
                 <ArrowUpRight size={17} />
               </Link>

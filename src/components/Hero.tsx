@@ -56,11 +56,11 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <Link href="#projects" className="primary-btn">
+          <Link href="/projects" className="primary-btn">
             Explore Our Projects <ArrowUpRight size={18} />
           </Link>
 
-          <Link href="#contact" className="secondary-btn">
+          <Link href="/contact" className="secondary-btn">
             Talk to Our Experts
           </Link>
         </motion.div>
