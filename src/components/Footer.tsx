@@ -9,8 +9,8 @@ const quickLinks = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Services", "/services"],
-  ["Projects", "/#projects"],
-  ["Contact", "/#contact"],
+  ["Projects", "/projects"],
+  ["Contact", "/contact"],
 ];
 
 const services = [
@@ -23,7 +23,7 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer className="footer" id="about">
+    <footer className="footer" id="footer">
       <div className="footer-container">
         <div className="footer-top">
           {/* Company Information */}
