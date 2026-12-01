@@ -43,4 +43,5 @@ next-env.d.ts
 .dev.vars
 .dev.vars*
 .open-next
-.wrangler
+.wrangler*
+wrangler.jsonc
