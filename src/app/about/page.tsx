@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import About from "@/components/About";
 
 export const metadata: Metadata = {
-  title: "About Us | Maha Fire & Safety Solutions",
+  title: "About Us - Fire Safety Experts in Maharashtra",
   description:
-    "Learn about Maha Fire & Safety Solutions, established in 2009. Discover our commitment to fire protection, industrial safety, engineering and consultancy.",
+    "Discover Maha Fire & Safety Solutions, established in 2009, providing industrial fire protection and safety services.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
