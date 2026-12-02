@@ -508,7 +508,10 @@ export default function Services() {
       ========================================== */}
       <section className="service-detail-section service-alt" id="fire-amc">
         <div className="services-container service-detail-layout reverse-layout">
-          <div className="service-detail-content">
+          <div
+            style={{ marginBottom: "20px" }}
+            className="service-detail-content"
+          >
             <SectionLabel>02 / MAINTENANCE & SERVICE</SectionLabel>
 
             <h2>
@@ -536,9 +539,17 @@ export default function Services() {
 
             <div className="service-check-list">
               {amcServices.map((service) => (
-                <div className="service-check-item" key={service}>
-                  <CheckCircle2 size={18} />
-
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    marginBottom: "15px",
+                    alignItems: "center",
+                  }}
+                  className="service-check-item"
+                  key={service}
+                >
+                  <CheckCircle2 size={18} style={{ marginRight: "20px" }} />
                   {service}
                 </div>
               ))}
@@ -572,42 +583,69 @@ export default function Services() {
               regulations.
             </p>
 
-            <div className="audit-service-block">
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                marginBottom: "15px",
+                alignItems: "center",
+              }}
+              className="audit-service-block"
+            >
               <h3>
                 <ClipboardCheck size={20} />
-                Fire & Safety Audits
               </h3>
-
-              <p>
-                Our experienced team assesses your facility&#39;s fire safety
-                measures, identifies potential risks and provides
-                recommendations for improvements.
-              </p>
+              <div style={{ marginLeft: "20px" }}>
+                <h3 style={{ fontWeight: "bold" }}>Fire & Safety Audits</h3>
+                <p>
+                  Our experienced team assesses your facility&#39;s fire safety
+                  measures, identifies potential risks and provides
+                  recommendations for improvements.
+                </p>
+              </div>
             </div>
 
-            <div className="audit-service-block">
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                marginBottom: "15px",
+                alignItems: "center",
+              }}
+              className="audit-service-block"
+            >
               <h3>
                 <FileCheck size={20} />
-                Fire NOC Services
               </h3>
-
-              <p>
-                Assistance with the Fire No Objection Certificate application
-                process and supporting documentation required for your
-                establishment.
-              </p>
+              <div style={{ marginLeft: "20px" }}>
+                <h3 style={{ fontWeight: "bold" }}>Fire NOC Services</h3>
+                <p>
+                  Assistance with the Fire No Objection Certificate application
+                  process and supporting documentation required for your
+                  establishment.
+                </p>
+              </div>
             </div>
 
-            <div className="audit-service-block">
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                marginBottom: "15px",
+                alignItems: "center",
+              }}
+              className="audit-service-block"
+            >
               <h3>
                 <BadgeCheck size={20} />
-                FORM A & B Compliance
               </h3>
-
-              <p>
-                Assistance with applicable fire safety compliance documentation
-                and related requirements.
-              </p>
+              <div style={{ marginLeft: "20px" }}>
+                <h3 style={{fontWeight:'bold'}}> FORM A & B Compliance</h3>
+                <p>
+                  Assistance with applicable fire safety compliance
+                  documentation and related requirements.
+                </p>
+              </div>
             </div>
 
             <ReadMoreButton />
@@ -618,7 +656,7 @@ export default function Services() {
       ========================================== */}
       <section className="service-detail-section service-alt" id="consultancy">
         <div className="services-container service-detail-layout reverse-layout">
-          <div className="service-detail-content">
+          <div style={{marginBottom:"30px"}} className="service-detail-content">
             <SectionLabel>04 / DESIGN & CONSULTANCY</SectionLabel>
 
             <h2>
@@ -648,19 +686,19 @@ export default function Services() {
                 const Icon = service.icon;
 
                 return (
-                  <div className="consultancy-item" key={service.title}>
+                  <div style={{display:'flex', gap:'20px', alignItems:'center', marginBottom:"20px"}} className="consultancy-item" key={service.title}>
                     <Icon size={23} />
-
+                    <div>
                     <h4>{service.title}</h4>
-
                     <p>{service.description}</p>
+                    </div>
                   </div>
                 );
               })}
             </div>
 
             <div className="consultancy-conclusion">
-              <p>
+              <p style={{marginBottom:"20px"}}>
                 Let us partner with you to build a safer and more efficient
                 future through reliable engineering and consultancy solutions.
               </p>
@@ -708,7 +746,7 @@ export default function Services() {
                 const Icon = product.icon;
 
                 return (
-                  <div className="product-category" key={product.title}>
+                  <div style={{display:'flex', gap:"20px", marginBottom:"20px", alignItems:'center'}} className="product-category" key={product.title}>
                     <div>
                       <Icon size={22} />
                     </div>
@@ -729,7 +767,7 @@ export default function Services() {
       </section>
       {/* // ========================================== // FINAL CONTACT CTA //
       ========================================== */}
-      <section className="services-bottom-banner" id="contact">
+      {/* <section className="services-bottom-banner" id="contact">
         <div className="services-container">
           <div className="services-bottom-inner">
             <div>
@@ -775,7 +813,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </main>
   );
 }
