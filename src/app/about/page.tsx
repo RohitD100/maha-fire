@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import About from "@/components/About";
+import HowWeWork from "@/components/HowWeWork";
+import OurClients from "@/components/OurClients";
 
 export const metadata: Metadata = {
   title: "About Us - Fire Safety Experts in Maharashtra",
@@ -14,6 +16,8 @@ export default function AboutPage() {
   return (
     <>
       <About />
+      <HowWeWork/>
+      <OurClients/>
     </>
   );
 }
