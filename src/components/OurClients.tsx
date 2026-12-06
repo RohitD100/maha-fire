@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -9,79 +8,83 @@ const clients = [
     name: "Panchganga",
     logo: "/images/panchganga.jpeg",
     category: "INDUSTRIAL",
+    subtitle: "",
+    style: {},
   },
   {
     name: "SMPL",
     logo: "/images/smpl.png",
     category: "INDUSTRIAL",
-  },
-  {
-    name: "Katraj",
-    subtitle: "ISO 22000 : 2005 CERTIFIED DAIRY",
-    category: "DAIRY & FOOD",
-    style: {
-      fontSize: "34px",
-      fontWeight: 900,
-      letterSpacing: "-2px",
-      color: "#F5F5F5",
-      fontStyle: "italic" as const,
-    },
-  },
-  {
-    name: "THE PRIDE",
-    subtitle: "HOTELS",
-    category: "HOSPITALITY",
-    style: {
-      fontSize: "27px",
-      fontWeight: 900,
-      letterSpacing: "2px",
-      color: "#D8B778",
-    },
-  },
-  {
-    name: "WOCKHARDT",
     subtitle: "",
-    category: "PHARMACEUTICALS",
-    style: {
-      fontSize: "25px",
-      fontWeight: 900,
-      letterSpacing: "1px",
-      color: "#65A9D8",
-    },
+    style: {},
   },
-  {
-    name: "The Ugar Sugar Works Ltd.",
-    subtitle: "ISO 9001 & ISO 14001 CERTIFIED",
-    category: "SUGAR & INDUSTRIES",
-    style: {
-      fontSize: "22px",
-      fontWeight: 800,
-      letterSpacing: "-0.5px",
-      color: "#E7E7E7",
-    },
-  },
-  {
-    name: "ADITYA BIRLA",
-    subtitle: "GROUP",
-    category: "INDUSTRIAL & ENERGY",
-    style: {
-      fontSize: "25px",
-      fontWeight: 900,
-      letterSpacing: "1px",
-      color: "#D7B36A",
-    },
-  },
-  {
-    name: "WeiKFiELD",
-    subtitle: "",
-    category: "FOOD & DAIRY",
-    style: {
-      fontSize: "30px",
-      fontWeight: 900,
-      letterSpacing: "-1.5px",
-      color: "#E6E6E6",
-    },
-  },
+  // {
+  //   name: "Katraj",
+  //   subtitle: "ISO 22000 : 2005 CERTIFIED DAIRY",
+  //   category: "DAIRY & FOOD",
+  //   style: {
+  //     fontSize: "34px",
+  //     fontWeight: 900,
+  //     letterSpacing: "-2px",
+  //     color: "#F5F5F5",
+  //     fontStyle: "italic" as const,
+  //   },
+  // },
+  // {
+  //   name: "THE PRIDE",
+  //   subtitle: "HOTELS",
+  //   category: "HOSPITALITY",
+  //   style: {
+  //     fontSize: "27px",
+  //     fontWeight: 900,
+  //     letterSpacing: "2px",
+  //     color: "#D8B778",
+  //   },
+  // },
+  // {
+  //   name: "WOCKHARDT",
+  //   subtitle: "",
+  //   category: "PHARMACEUTICALS",
+  //   style: {
+  //     fontSize: "25px",
+  //     fontWeight: 900,
+  //     letterSpacing: "1px",
+  //     color: "#65A9D8",
+  //   },
+  // },
+  // {
+  //   name: "The Ugar Sugar Works Ltd.",
+  //   subtitle: "ISO 9001 & ISO 14001 CERTIFIED",
+  //   category: "SUGAR & INDUSTRIES",
+  //   style: {
+  //     fontSize: "22px",
+  //     fontWeight: 800,
+  //     letterSpacing: "-0.5px",
+  //     color: "#E7E7E7",
+  //   },
+  // },
+  // {
+  //   name: "ADITYA BIRLA",
+  //   subtitle: "GROUP",
+  //   category: "INDUSTRIAL & ENERGY",
+  //   style: {
+  //     fontSize: "25px",
+  //     fontWeight: 900,
+  //     letterSpacing: "1px",
+  //     color: "#D7B36A",
+  //   },
+  // },
+  // {
+  //   name: "WeiKFiELD",
+  //   subtitle: "",
+  //   category: "FOOD & DAIRY",
+  //   style: {
+  //     fontSize: "30px",
+  //     fontWeight: 900,
+  //     letterSpacing: "-1.5px",
+  //     color: "#E6E6E6",
+  //   },
+  // },
 ];
 
 export default function OurClients() {
@@ -221,9 +224,7 @@ export default function OurClients() {
                 key={client.name}
                 onMouseEnter={() => setActiveClient(index)}
                 onMouseLeave={() => setActiveClient(null)}
-                onClick={() =>
-                  setActiveClient(isActive ? null : index)
-                }
+                onClick={() => setActiveClient(isActive ? null : index)}
                 style={{
                   position: "relative",
                   minHeight: "220px",
@@ -236,9 +237,7 @@ export default function OurClients() {
                   overflow: "hidden",
                   borderRadius: "22px",
                   border: `1px solid ${
-                    isActive
-                      ? "rgba(255,94,54,0.4)"
-                      : "rgba(255,255,255,0.07)"
+                    isActive ? "rgba(255,94,54,0.4)" : "rgba(255,255,255,0.07)"
                   }`,
                   background: isActive
                     ? "linear-gradient(145deg, #1C2230, #111520)"
@@ -246,9 +245,7 @@ export default function OurClients() {
                   boxShadow: isActive
                     ? "0 20px 50px rgba(249,115,22,0.09)"
                     : "0 8px 25px rgba(0,0,0,0.12)",
-                  transform: isActive
-                    ? "translateY(-6px)"
-                    : "translateY(0)",
+                  transform: isActive ? "translateY(-6px)" : "translateY(0)",
                   transition: "all 0.35s ease",
                   cursor: "default",
                 }}
@@ -338,9 +335,7 @@ export default function OurClients() {
                     </div>
                   ) : (
                     <>
-                      <span style={client.style}>
-                        {client.name}
-                      </span>
+                      <span style={client.style}>{client.name}</span>
 
                       {client.subtitle && (
                         <span
@@ -365,8 +360,7 @@ export default function OurClients() {
                     width: isActive ? "100%" : "35px",
                     height: "2px",
                     borderRadius: "10px",
-                    background:
-                      "linear-gradient(90deg, #FF5E36, #FFAA5B)",
+                    background: "linear-gradient(90deg, #FF5E36, #FFAA5B)",
                     transition: "width 0.4s ease",
                   }}
                 />

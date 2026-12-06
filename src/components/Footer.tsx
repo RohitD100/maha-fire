@@ -123,10 +123,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="footer-bottom">
           <p>© 2026 Maha Fire & Safety Solutions. All Rights Reserved.</p>
-
           <Link href="/privacy-policy">Privacy Policy</Link>
-
-          <span>Designed with care by Itechguru</span>
         </div>
       </div>
     </footer>
