@@ -815,7 +815,7 @@ export default function Contact() {
 
               <iframe
                 title="Maha Fire & Safety Solutions Head Office Map"
-                src="https://maps.google.com/maps?q=MIDC%20Waluj%2C%20Near%20More%20Chowk%2C%20Chhatrapati%20Sambhajinagar%2C%20Maharashtra&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=19.8383382,75.2472712&t=&z=17&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{
