@@ -22,7 +22,7 @@ interface Opportunity {
 
 const emptyForm = {
   number: "",
-  icon: "",
+  icon: "🔥",
   title: "",
   description: "",
 };
@@ -835,7 +835,7 @@ export default function OpportunitiesPage() {
                   <label style={styles.label}>Icon / Emoji</label>
 
                   <input
-                    value={"🔥"}
+                    value={form.icon}
                     onChange={(e) =>
                       setForm({
                         ...form,
