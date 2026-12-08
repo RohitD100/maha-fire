@@ -1,36 +1,55 @@
+"use client"
+import { useEffect, useState } from "react";
 
-const opportunities = [
-  {
-    number: "01",
-    icon: "🔥",
-    title: "Fire Safety Engineering",
-    description:
-      "Work on fire protection system design, installations and safety engineering projects.",
-  },
-  {
-    number: "02",
-    icon: "🏗️",
-    title: "Project & Site Operations",
-    description:
-      "Be part of on-site execution, project coordination and industrial safety operations.",
-  },
-  {
-    number: "03",
-    icon: "📈",
-    title: "Sales & Business Development",
-    description:
-      "Build client relationships and help businesses discover the right safety solutions.",
-  },
-  {
-    number: "04",
-    icon: "🛠️",
-    title: "Service & Maintenance",
-    description:
-      "Help maintain fire protection systems and ensure reliable safety infrastructure.",
-  },
-];
+interface Opportunity {
+  id: string;
+  number: string;
+  icon: string;
+  title: string;
+  description: string;
+}
 
 export default function CareersOpportunities() {
+  const [opportunities, setOpportunities] = useState<Opportunity[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let ignore = false;
+
+    const fetchOpportunities = async () => {
+      try {
+        const response = await fetch("/api/opportunities", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch opportunities");
+        }
+
+        const data: Opportunity[] = await response.json();
+
+        if (!ignore) {
+          setOpportunities(data);
+        }
+      } catch {
+        if (!ignore) {
+          setError("Unable to load current opportunities.");
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void fetchOpportunities();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
   return (
     <section
       id="opportunities"
@@ -190,9 +209,7 @@ export default function CareersOpportunities() {
           >
             Find Your Place
             <br className="career-mobile-break" />
-            <span className="career-opportunities-gradient">
-              {" "}With Us.
-            </span>
+            <span className="career-opportunities-gradient"> With Us.</span>
           </h2>
 
           <p
@@ -203,99 +220,152 @@ export default function CareersOpportunities() {
               lineHeight: 1.8,
             }}
           >
-            We welcome motivated individuals across different
-            disciplines who share our passion for safety.
+            We welcome motivated individuals across different disciplines who
+            share our passion for safety.
           </p>
         </div>
 
         {/* OPPORTUNITY CARDS */}
-        <div className="career-opportunities-grid">
-          {opportunities.map((item) => (
-            <div
-              key={item.number}
-              className="career-opportunity-card"
+
+        {/* OPPORTUNITY CARDS */}
+
+        {loading ? (
+          <div
+            style={{
+              minHeight: "220px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#94A3B8",
+              fontSize: "14px",
+            }}
+          >
+            Loading opportunities...
+          </div>
+        ) : error ? (
+          <p
+            style={{
+              textAlign: "center",
+              color: "#F87171",
+              padding: "40px 20px",
+            }}
+          >
+            {error}
+          </p>
+        ) : opportunities.length === 0 ? (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "50px 20px",
+              borderRadius: "20px",
+              background: "#111520",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}
+          >
+            <h3
+              style={{
+                color: "#FFFFFF",
+                fontSize: "21px",
+                fontWeight: 700,
+              }}
             >
-              <div className="career-opportunity-glow" />
+              No Current Openings
+            </h3>
 
-              <div style={{ position: "relative" }}>
+            <p
+              style={{
+                color: "#94A3B8",
+                marginTop: "12px",
+                fontSize: "14px",
+              }}
+            >
+              There are currently no open positions. Please check back soon!
+            </p>
+          </div>
+        ) : (
+          <div className="career-opportunities-grid">
+            {opportunities.map((item) => (
+              <div key={item.id} className="career-opportunity-card">
+                <div className="career-opportunity-glow" />
 
-                {/* ICON AND NUMBER */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                  }}
-                >
+                <div style={{ position: "relative" }}>
+                  {/* ICON AND NUMBER */}
                   <div
                     style={{
-                      width: "62px",
-                      height: "62px",
                       display: "flex",
+                      justifyContent: "space-between",
                       alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: "17px",
-                      background: "rgba(249,115,22,0.09)",
-                      border: "1px solid rgba(249,115,22,0.15)",
-                      fontSize: "30px",
                     }}
                   >
-                    {item.icon}
+                    <div
+                      style={{
+                        width: "62px",
+                        height: "62px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "17px",
+                        background: "rgba(249,115,22,0.09)",
+                        border: "1px solid rgba(249,115,22,0.15)",
+                        fontSize: "30px",
+                      }}
+                    >
+                      {item.icon}
+                    </div>
+
+                    <span
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 700,
+                        color: "#475569",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      {item.number}
+                    </span>
                   </div>
 
-                  <span
+                  {/* TITLE */}
+                  <h3
+                    className="career-opportunity-title"
                     style={{
-                      fontSize: "14px",
-                      fontWeight: 700,
-                      color: "#475569",
-                      letterSpacing: "1px",
+                      marginTop: "30px",
+                      marginBottom: 0,
+                      fontSize: "23px",
+                      lineHeight: 1.4,
+                      fontWeight: 750,
+                      color: "#FFFFFF",
                     }}
                   >
-                    {item.number}
-                  </span>
+                    {item.title}
+                  </h3>
+
+                  {/* DESCRIPTION */}
+                  <p
+                    style={{
+                      marginTop: "14px",
+                      marginBottom: 0,
+                      color: "#94A3B8",
+                      fontSize: "14px",
+                      lineHeight: 1.9,
+                    }}
+                  >
+                    {item.description}
+                  </p>
+
+                  {/* APPLY LINK */}
+                  <a
+                    href="#apply"
+                    className="career-apply-link"
+                    style={{ marginTop: "25px" }}
+                  >
+                    Apply Now <span>↗</span>
+                  </a>
                 </div>
-
-                {/* TITLE */}
-                <h3
-                  className="career-opportunity-title"
-                  style={{
-                    marginTop: "30px",
-                    marginBottom: 0,
-                    fontSize: "23px",
-                    lineHeight: 1.4,
-                    fontWeight: 750,
-                    color: "#FFFFFF",
-                  }}
-                >
-                  {item.title}
-                </h3>
-
-                {/* DESCRIPTION */}
-                <p
-                  style={{
-                    marginTop: "14px",
-                    marginBottom: 0,
-                    color: "#94A3B8",
-                    fontSize: "14px",
-                    lineHeight: 1.9,
-                  }}
-                >
-                  {item.description}
-                </p>
-
-                {/* APPLY LINK */}
-                <a
-                  href="#apply"
-                  className="career-apply-link"
-                  style={{ marginTop: "25px" }}
-                >
-                  Apply Now <span>↗</span>
-                </a>
-
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* BOTTOM MESSAGE */}
         <p
@@ -307,8 +377,8 @@ export default function CareersOpportunities() {
             lineHeight: 1.8,
           }}
         >
-          Don&apos;t see a role that matches? We would still love to hear
-          from you. Send us your resume.
+          Don&apos;t see a role that matches? We would still love to hear from
+          you. Send us your resume.
         </p>
       </div>
     </section>
