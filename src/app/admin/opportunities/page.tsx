@@ -684,9 +684,9 @@ export default function OpportunitiesPage() {
                 "repeat(auto-fit, minmax(min(100%, 350px), 1fr))",
             }}
           >
-            {opportunities.map((item) => (
+            {opportunities.map((item, i) => (
               <div
-                key={item.id}
+                key={i}
                 style={styles.card}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = "rgba(255,94,54,0.4)";

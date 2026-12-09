@@ -1,48 +1,39 @@
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
+import mongoose from "mongoose";
+import connectDB from "@/lib/mongodb";
+import Opportunity from "@/models/Opportunity";
 
-interface Opportunity {
-  id: string;
-  number: string;
-  icon: string;
-  title: string;
-  description: string;
-}
-
-const filePath = path.join(process.cwd(), "src", "data", "opportunities.json");
-
-// Read JSON database
-async function readOpportunities(): Promise<Opportunity[]> {
-  try {
-    const data = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(data) as Opportunity[];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      await fs.mkdir(path.dirname(filePath), {
-        recursive: true,
-      });
-
-      await fs.writeFile(filePath, "[]", "utf-8");
-      return [];
-    }
-
-    throw error;
-  }
-}
-
-// Write JSON database
-async function writeOpportunities(data: Opportunity[]): Promise<void> {
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf-8");
+// Format MongoDB document
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function formatOpportunity(opportunity: any) {
+  return {
+    id: opportunity._id.toString(),
+    number: opportunity.number,
+    icon: opportunity.icon,
+    title: opportunity.title,
+    description: opportunity.description,
+    createdAt: opportunity.createdAt,
+    updatedAt: opportunity.updatedAt,
+  };
 }
 
 // GET - Fetch all opportunities
 export async function GET() {
   try {
-    const opportunities = await readOpportunities();
+    await connectDB();
 
-    return NextResponse.json(opportunities);
-  } catch {
+    const opportunities = await Opportunity.find().sort({
+      createdAt: -1,
+    });
+
+    const formattedOpportunities = opportunities.map(formatOpportunity);
+
+    return NextResponse.json(formattedOpportunities, {
+      status: 200,
+    });
+  } catch (error) {
+    console.error("GET Opportunities Error:", error);
+
     return NextResponse.json(
       { message: "Failed to fetch opportunities" },
       { status: 500 },
@@ -55,36 +46,41 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
+    const { number, icon, title, description } = body;
+
     if (
-      !body.number?.trim() ||
-      !body.icon?.trim() ||
-      !body.title?.trim() ||
-      !body.description?.trim()
+      typeof number !== "string" ||
+      typeof icon !== "string" ||
+      typeof title !== "string" ||
+      typeof description !== "string" ||
+      !number.trim() ||
+      !icon.trim() ||
+      !title.trim() ||
+      !description.trim()
     ) {
       return NextResponse.json(
-        { message: "Number, icon, title and description are required" },
+        {
+          message: "Number, icon, title and description are required",
+        },
         { status: 400 },
       );
     }
 
-    const opportunities = await readOpportunities();
+    await connectDB();
 
-    const newOpportunity: Opportunity = {
-      id: body.number,
-      number: body.number,
-      icon: body.icon,
-      title: body.title,
-      description: body.description,
-    };
+    const newOpportunity = await Opportunity.create({
+      number: number.trim(),
+      icon: icon.trim(),
+      title: title.trim(),
+      description: description.trim(),
+    });
 
-    opportunities.push(newOpportunity);
-
-    await writeOpportunities(opportunities);
-
-    return NextResponse.json(newOpportunity, {
+    return NextResponse.json(formatOpportunity(newOpportunity), {
       status: 201,
     });
-  } catch {
+  } catch (error) {
+    console.error("POST Opportunity Error:", error);
+
     return NextResponse.json(
       { message: "Failed to create opportunity" },
       { status: 500 },
@@ -97,36 +93,88 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
 
-    if (!body.id) {
+    const { id, number, icon, title, description } = body;
+
+    if (typeof id !== "string" || !mongoose.isValidObjectId(id)) {
       return NextResponse.json(
-        { message: "Opportunity ID is required" },
+        { message: "A valid Opportunity ID is required" },
         { status: 400 },
       );
     }
 
-    const opportunities = await readOpportunities();
+    const updateData: Record<string, string> = {};
 
-    const index = opportunities.findIndex((item) => item.id === body.id);
+    if (number !== undefined) {
+      if (typeof number !== "string" || !number.trim()) {
+        return NextResponse.json(
+          { message: "Number cannot be empty" },
+          { status: 400 },
+        );
+      }
+      updateData.number = number.trim();
+    }
 
-    if (index === -1) {
+    if (icon !== undefined) {
+      if (typeof icon !== "string" || !icon.trim()) {
+        return NextResponse.json(
+          { message: "Icon cannot be empty" },
+          { status: 400 },
+        );
+      }
+      updateData.icon = icon.trim();
+    }
+
+    if (title !== undefined) {
+      if (typeof title !== "string" || !title.trim()) {
+        return NextResponse.json(
+          { message: "Title cannot be empty" },
+          { status: 400 },
+        );
+      }
+      updateData.title = title.trim();
+    }
+
+    if (description !== undefined) {
+      if (typeof description !== "string" || !description.trim()) {
+        return NextResponse.json(
+          { message: "Description cannot be empty" },
+          { status: 400 },
+        );
+      }
+      updateData.description = description.trim();
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      return NextResponse.json(
+        { message: "No fields provided for update" },
+        { status: 400 },
+      );
+    }
+
+    await connectDB();
+
+    const updatedOpportunity = await Opportunity.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!updatedOpportunity) {
       return NextResponse.json(
         { message: "Opportunity not found" },
         { status: 404 },
       );
     }
 
-    opportunities[index] = {
-      ...opportunities[index],
-      number: body.number ?? opportunities[index].number,
-      icon: body.icon ?? opportunities[index].icon,
-      title: body.title ?? opportunities[index].title,
-      description: body.description ?? opportunities[index].description,
-    };
+    return NextResponse.json(formatOpportunity(updatedOpportunity), {
+      status: 200,
+    });
+  } catch (error) {
+    console.error("PUT Opportunity Error:", error);
 
-    await writeOpportunities(opportunities);
-
-    return NextResponse.json(opportunities[index]);
-  } catch {
     return NextResponse.json(
       { message: "Failed to update opportunity" },
       { status: 500 },
@@ -139,32 +187,33 @@ export async function DELETE(request: Request) {
   try {
     const body = await request.json();
 
-    if (!body.id) {
+    const { id } = body;
+
+    if (typeof id !== "string" || !mongoose.isValidObjectId(id)) {
       return NextResponse.json(
-        { message: "Opportunity ID is required" },
+        { message: "A valid Opportunity ID is required" },
         { status: 400 },
       );
     }
 
-    const opportunities = await readOpportunities();
+    await connectDB();
 
-    const updatedOpportunities = opportunities.filter(
-      (item) => item.id !== body.id,
-    );
+    const deletedOpportunity = await Opportunity.findByIdAndDelete(id);
 
-    if (updatedOpportunities.length === opportunities.length) {
+    if (!deletedOpportunity) {
       return NextResponse.json(
         { message: "Opportunity not found" },
         { status: 404 },
       );
     }
 
-    await writeOpportunities(updatedOpportunities);
-
     return NextResponse.json({
+      id: deletedOpportunity._id.toString(),
       message: "Opportunity deleted successfully",
     });
-  } catch {
+  } catch (error) {
+    console.error("DELETE Opportunity Error:", error);
+
     return NextResponse.json(
       { message: "Failed to delete opportunity" },
       { status: 500 },

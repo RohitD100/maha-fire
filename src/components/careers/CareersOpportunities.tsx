@@ -284,8 +284,8 @@ export default function CareersOpportunities() {
           </div>
         ) : (
           <div className="career-opportunities-grid">
-            {opportunities.map((item) => (
-              <div key={item.id} className="career-opportunity-card">
+            {opportunities.map((item, i) => (
+              <div key={i} className="career-opportunity-card">
                 <div className="career-opportunity-glow" />
 
                 <div style={{ position: "relative" }}>
@@ -321,7 +321,7 @@ export default function CareersOpportunities() {
                         letterSpacing: "1px",
                       }}
                     >
-                      {item.number}
+                      {/* {item.number} */}
                     </span>
                   </div>
 
